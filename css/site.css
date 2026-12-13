@@ -232,9 +232,9 @@ p { margin: 0; text-wrap: pretty; }
 .contact__info { margin-top: var(--space-xl); display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
 .contact__info a { color: var(--cream); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--gold) 70%, transparent); text-underline-offset: 3px; }
 .form { background: var(--plate); color: var(--ink); border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-lg); }
-.field { display: grid; gap: var(--space-xs); margin-bottom: var(--space-md); }
+.field { display: grid; gap: var(--space-xs); margin-bottom: var(--space-md); min-width: 0; }
 .field label { font-size: var(--text-sm); color: var(--muted); font-weight: 500; }
-.field input, .field select, .field textarea { border: 1px solid var(--rule); background: var(--cream); padding: 0.7rem 0.9rem; border-radius: 12px; transition: border-color var(--dur-short), box-shadow var(--dur-short); }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; border: 1px solid var(--rule); background: var(--cream); padding: 0.7rem 0.9rem; border-radius: 12px; transition: border-color var(--dur-short), box-shadow var(--dur-short); }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); outline: none; }
 .field textarea { resize: vertical; min-height: 5rem; }
 .field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); }
@@ -391,3 +391,17 @@ p { margin: 0; text-wrap: pretty; }
 
 /* cover images */
 .post-card__img img, .post-feature__img img, .split__media img, .article__hero img, .page-hero__bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* testimonials */
+.testimonials__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--space-2xl); }
+.testimonial { margin: 0; padding: var(--space-xl); border-radius: var(--radius-lg); background: var(--plate); box-shadow: var(--shadow-sm); border: 1px solid color-mix(in oklab, var(--rule) 60%, transparent); display: flex; flex-direction: column; gap: var(--space-md); transition: transform var(--dur-short), box-shadow var(--dur-short); }
+.testimonial:hover { box-shadow: var(--shadow-md); border-color: color-mix(in oklab, var(--green) 40%, var(--rule)); }
+.testimonial__mark { height: 0.42em; font-family: var(--font-display); font-size: var(--text-section); line-height: 1; color: var(--gold-deep); }
+.testimonial__quote { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg); line-height: 1.35; color: var(--ink); }
+.testimonial__by { margin-top: auto; display: flex; align-items: center; gap: var(--space-sm); }
+.testimonial__avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--green-soft); color: var(--green-deep); display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); flex: 0 0 auto; }
+.testimonial__meta { display: grid; gap: 1px; }
+.testimonial__name { font-weight: 500; font-size: var(--text-sm); color: var(--ink); }
+.testimonial__role { color: var(--muted); font-size: var(--text-xs); }
+@media (max-width: 68rem) { .testimonials__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .testimonials__grid { grid-template-columns: minmax(0, 1fr); } }
