@@ -2,3 +2,6 @@
 node_modules/
 bugs/
 logo/
+.hallmark/
+.env.example
+CLAUDE.md

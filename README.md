@@ -1,22 +1,34 @@
 # Trade Park
 
-Export brand website for Trade Park - sourcing, grading and shipping Bangladeshi potatoes to buyers across Asia.
+Export brand website for **Trade Park** - sourcing, grading and shipping Bangladeshi potatoes to buyers across Asia.
 
-Static multi-page site (`index.html`, `about.html`, `blog.html`, `article.html`, `contact.html`) with a shared
-stylesheet (`css/site.css`) and script (`js/site.js`). GSAP (from CDN) drives the motion, with a full no-JS and
-reduced-motion fallback. Built to be hosted on GitHub Pages.
+## Pages
 
-## Local preview
+A static, multi-page site:
 
-Any static server works, for example:
+- `index.html` - home
+- `about.html` - the company and its founder
+- `blog.html` / `article.html` - notes from the field and the port
+- `contact.html` - request a quote
+
+Shared styling is in `css/site.css` and behaviour in `js/site.js`. Motion uses GSAP from a CDN and
+degrades gracefully when JavaScript or animations are unavailable. Brand imagery lives in `public/images/`.
+
+## Run locally
+
+Serve the folder with any static server, for example:
 
 ```
 npx serve .
 ```
 
-## Images
+Then open the printed local URL.
 
-Brand imagery is generated locally with Cloudflare Workers AI and saved under `public/images/`. See `CLAUDE.md`
-for the generation command. Credentials live in `.env` (git-ignored).
+## Deployment
 
-Contact: Fahimur Rashid - 01911399604 - nipunsworldzada@gmail.com
+Published with GitHub Pages from the `main` branch. The quote form delivers submissions by email through
+FormSubmit; the owner confirms the service once on the first submission.
+
+## Contact
+
+Fahimur Rashid - 01911399604 - nipunsworldzada@gmail.com
