@@ -75,19 +75,18 @@
   // ---- demo forms: validate and confirm inline (no backend) ----
   document.querySelectorAll('form.form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
+      var endpoint = form.getAttribute('data-ajax');
+      if (!endpoint) return; // no JS endpoint: let the native POST to the form's action run
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      var to = form.getAttribute('data-mailto');
-      if (to) {
-        var data = new FormData(form), lines = [];
-        data.forEach(function (v, k) { if (String(v).trim()) lines.push(k + ': ' + v); });
-        var subject = 'Quote request from ' + (data.get('company') || 'the website');
-        window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      }
-      var ok = form.querySelector('.form__ok');
-      if (ok) ok.hidden = false;
       var btn = form.querySelector('button[type="submit"]');
-      if (btn) btn.disabled = true;
+      var ok = form.querySelector('.form__ok');
+      var label = btn && btn.textContent;
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+      fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+        .then(function (r) { return r.json(); })
+        .then(function () { if (ok) ok.hidden = false; if (btn) btn.textContent = 'Request received'; form.reset(); })
+        .catch(function () { form.submit(); }); // network/CORS failure: fall back to a full-page POST
     });
   });
 
