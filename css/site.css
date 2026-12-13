@@ -265,6 +265,7 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 60rem) {
   .nav__links { position: fixed; inset: 0 0 0 auto; width: min(82vw, 360px); flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-xl); padding: var(--space-2xl); background: var(--cream); box-shadow: var(--shadow-lg); transform: translateX(100%); transition: transform var(--dur-short) var(--ease-out); z-index: var(--z-nav); }
   .nav.is-open .nav__links { transform: translateX(0); }
+  .nav.is-open { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .nav__links a.navlink { font-size: var(--text-lg); }
   .nav__toggle { display: block; z-index: calc(var(--z-nav) + 1); position: relative; }
   .nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
